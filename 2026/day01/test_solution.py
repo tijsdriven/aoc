@@ -1,7 +1,6 @@
 from pathlib import Path
 
-import pytest
-from .solution import part1, part2
+from .day01 import part1, part2
 
 def test_part1():
     file = Path(__file__).parent / ".." / ".." / "input" / "2026" / "day01" / "example.txt"
