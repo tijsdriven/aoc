@@ -1,49 +1,25 @@
 from pathlib import Path
 
+
 def part1(line: str) -> int:
-    waypoints = ['r', 'o', 'y', 'g', 'b', 'v']
+    waypoints = "roygbv"
 
     distance = 0
     for i, letter in enumerate(line):
-        if waypoints.index(letter) == waypoints.index(line[i-1]):
-            previous = 6
+        if i == 0:
+            previous_letter = "r"
         else:
-            previous = abs(waypoints.index(letter) - waypoints.index(line[i-1]) % 6)
+            previous_letter = line[i - 1]
 
-        distance += previous
+        added_distance = (waypoints.index(letter) - waypoints.index(previous_letter)) % 6
+        if added_distance == 0:
+            added_distance += 6
 
-        # r 6
-        # o 1
-        # y 1
-        # g 1
-        # b 1
-        # v 1
-        #
-        # v 5
-        # b 5
-        # g 5
-        # y 5
-        # o 5
-        # r 5
-        #
-        # v 5
-        # v 6
-        # v 6
-        # v 6
-        # v 6
-        # v 6
-
-        # print(i, letter)
-        # print(previous)
-        # print(current)
+        distance += added_distance
 
     return distance
 
 
-    return 1
-
 if __name__ == "__main__":
-    file = Path(__file__).parent / ".." / ".." / "input" / "2026" / "day02" / "example.txt"
-    expected = [11, 30, 35]
-    for i, line in enumerate(open(file)):
-        assert part1(line.strip()) == expected[i]
+    file = Path(__file__).parent / ".." / ".." / "input" / "2026" / "day02" / "part1.txt"
+    print(part1(open(file).read().strip()))
