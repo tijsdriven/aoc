@@ -19,7 +19,12 @@ def part1(line: str) -> int:
 
     return distance
 
+def part2(line: str) -> int:
+
+    pass
+
 
 if __name__ == "__main__":
     file = Path(__file__).parent / ".." / ".." / "input" / "2026" / "day02" / "part1.txt"
     print(part1(open(file).read().strip()))
+    print(part2(open(file).read().strip()))
