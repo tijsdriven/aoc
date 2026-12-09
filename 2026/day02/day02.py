@@ -17,7 +17,6 @@ def _calculate_distance(line):
         distance += added_distance
 
     return distance
-    pass
 
 def part1(line: str) -> int:
     return _calculate_distance(line)
