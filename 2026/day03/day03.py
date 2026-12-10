@@ -18,11 +18,12 @@ def part1(text: str) -> int:
     squares = 0
     cols = len(lines[0])
     for (r, c) in trees:
-        for i in range(1, cols) :
-            if (r,c) in trees and (r, c + i) in trees and (r + i, c) in trees and (r + i, c + i) in trees:
+        for i in range(1, cols):
+            if (r, c) in trees and (r, c + i) in trees and (r + i, c) in trees and (r + i, c + i) in trees:
                 squares += 1
 
     return squares
+
 
 def part2(text: str) -> int:
     lines = text.splitlines()
@@ -40,6 +41,7 @@ def part2(text: str) -> int:
                 squares += 1
 
     return squares / 4
+
 
 if __name__ == "__main__":
     file = Path(__file__).parent / ".." / ".." / "input" / "2026" / "day03" / "part1.txt"
