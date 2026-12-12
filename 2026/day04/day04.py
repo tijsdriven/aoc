@@ -30,3 +30,4 @@ def part1(text: str) -> int:
 if __name__ == "__main__":
     file = Path(__file__).parent / ".." / ".." / "input" / "2026" / "day04" / "part1.txt"
     print(part1(file.read_text()))
+    print(part1(file.read_text().replace("\n", "")))
