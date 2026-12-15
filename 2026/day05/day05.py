@@ -3,52 +3,46 @@ from pathlib import Path
 
 
 def press(button: str, value: int) -> int:
+    result = value
     if button.isdigit():
         if value == 0:
-            return int(button)
+            result = int(button)
         else:
-            return int(f"{value}{button}")
+            result = int(f"{value}{button}")
     elif button[1:].isdigit():
         if button[0] == "*":
-            return value * int(button[1:])
+            result = value * int(button[1:])
         if button[0] == "/":
-            return value // int(button[1:])
+            result = value // int(button[1:])
     elif button.find("->") > 0:
         original = button.split("->")[0]
         replacement = button.split("->")[1]
-        return int(str(value).replace(original, replacement))
+        result = int(str(value).replace(original, replacement))
     elif button == "oct":
         if value != 0:
-            return int(str(oct(value)).lstrip("0o"))
+            result = int(str(oct(value)).lstrip("0o"))
     elif button == "bksp":
-        return value // 10
-    return value
+        result = value // 10
+
+    return value if result > 9999 else result
 
 
 def part1(buttons: str) -> int:
-    options = re.findall(r"\[(.*?)\]", buttons)
+    buttons = re.findall(r"\[(.*?)\]", buttons)
 
-    round_one = {0}
-    for button in options:
-        result = press(button, 0)
-        if result > 0:
-            round_one.add(result)
+    seen = {0}
+    frontier = {0}
+    while frontier:
+        new = set()
+        for value in frontier:
+            for button in buttons:
+                result = press(button, value)
+                if result not in seen:
+                    new.add(result)
+        seen |= new
+        frontier = new
 
-    round_two = set()
-    for button in options:
-        for value in round_one:
-            result = press(button, value)
-            if result > 0:
-                round_two.add(result)
-
-    reachable = set()
-    for button in options:
-        for value in round_two:
-            result = press(button, value)
-            if result > 0:
-                reachable.add(result)
-
-    return sum(reachable)
+    return sum(seen)
 
 
 if __name__ == "__main__":

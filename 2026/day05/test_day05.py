@@ -27,5 +27,10 @@ def test_press_bksp():
     assert press("bksp", 2) == 0
     assert press("bksp", 12) == 1
 
+def test_press_overflow():
+    assert press("*2", 4096) == 8192
+    assert press("*2", 8192) == 8192
+
+
 def test_example1():
-    assert part1("[9] [*9] [/2] [1->9] [oct] [bksp]") == 4268
+    assert part1("[9] [*9] [/2] [1->9] [oct] [bksp]") == 35332647
